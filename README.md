@@ -1,3 +1,7 @@
+Confirmação do jantar (21h, 10 de dezembro de 2026) vai para a API Node em `api-simples`. Este app só encaminha `/api/confirmacoes` para `API_URL` (padrão `http://127.0.0.1:3333`). O banco e o código da anfitriã ficam na API: `DATABASE_URL` e `ADMIN_TOKEN`. Não use `NEXT_PUBLIC_*` para esses segredos.
+
+Suba a API (`npm run dev` em `api-simples`) e depois este convite.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

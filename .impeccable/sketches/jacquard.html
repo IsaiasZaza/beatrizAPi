@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #402D25;
+    color: #E4D9CA;
+    font-family: Georgia, serif;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+  .band {
+    height: 72px;
+    background: repeating-linear-gradient(90deg, #653F2A 0 8px, #C4B297 8px 10px, #402D25 10px 18px);
+  }
+  main {
+    padding: 64px 80px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+  h1 { font-size: 56px; line-height: 1.1; color: #C4B297; }
+  p { margin-top: 20px; font-size: 20px; max-width: 32ch; opacity: .9; }
+  .rows {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .row {
+    background: #E4D9CA; color: #402D25;
+    padding: 18px 22px; font-family: ui-monospace, monospace; font-size: 14px;
+  }
+  footer {
+    background: #E4D9CA; color: #402D25;
+    padding: 28px 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: system-ui, sans-serif;
+  }
+  button { background: #653F2A; color: #E4D9CA; border: 0; padding: 14px 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <main>
+    <div>
+      <h1>Solenidade Militar de Formatura</h1>
+      <p>Um dia tecido em cerimônia, culto e celebração.</p>
+    </div>
+    <div class="rows">
+      <div class="row">19:00 · SOLENIDADE · ASBAC</div>
+      <div class="row">21:00 · PÓS · confirmar presença</div>
+      <div class="row">CULTO · ver localização</div>
+    </div>
+  </main>
+  <footer>
+    <span>10 de dezembro de 2026 · Beatriz</span>
+    <button>Confirmar no pós</button>
+  </footer>
+</body>
+</html>

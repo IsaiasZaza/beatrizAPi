@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #E4D9CA;
+    color: #402D25;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    display: grid;
+    grid-template-columns: 380px 1fr;
+  }
+  aside {
+    background: #402D25; color: #E4D9CA;
+    padding: 48px 36px;
+    display: flex; flex-direction: column; gap: 28px;
+  }
+  aside h1 { font-family: Georgia, serif; font-size: 36px; line-height: 1.15; }
+  .legend div {
+    border-top: 1px solid #653F2A;
+    padding: 14px 0;
+    font-size: 15px;
+  }
+  .legend strong { display: block; color: #C4B297; font-size: 13px; letter-spacing: .04em; }
+  button { margin-top: auto; background: #C4B297; color: #402D25; border: 0; padding: 14px 18px; font-weight: 700; }
+  .map {
+    position: relative;
+    background:
+      radial-gradient(circle at 30% 40%, rgba(101,63,42,.12), transparent 40%),
+      repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(101,63,42,.15) 48px),
+      repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(101,63,42,.12) 48px),
+      #E4D9CA;
+    padding: 64px;
+  }
+  .ctrl {
+    position: absolute;
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 3px solid #653F2A; background: rgba(228,217,202,.9);
+    display: grid; place-items: center; font-weight: 700; font-size: 18px;
+  }
+  .c1 { top: 180px; left: 220px; }
+  .c2 { top: 360px; left: 520px; }
+  .c3 { top: 520px; left: 320px; }
+  .course {
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Cpath d='M248 208 L548 388 L348 548' fill='none' stroke='%23653F2A' stroke-width='3' stroke-dasharray='8 6'/%3E%3C/svg%3E");
+  }
+  .title {
+    position: absolute; top: 48px; right: 64px; text-align: right;
+    font-family: Georgia, serif; font-size: 42px; max-width: 14ch;
+  }
+</style>
+</head>
+<body>
+  <aside>
+    <h1>Percurso do dia</h1>
+    <div class="legend">
+      <div><strong>1 · CULTO</strong>Ver mapa</div>
+      <div><strong>2 · SOLENIDADE 19h</strong>Ginásio ASBAC</div>
+      <div><strong>3 · PÓS 21h</strong>Confirmar presença</div>
+    </div>
+    <button>Assinar o posto 3</button>
+  </aside>
+  <div class="map">
+    <div class="course"></div>
+    <div class="title">Formatura Militar · Beatriz</div>
+    <div class="ctrl c1">1</div>
+    <div class="ctrl c2">2</div>
+    <div class="ctrl c3">3</div>
+  </div>
+</body>
+</html>

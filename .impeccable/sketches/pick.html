@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600&display=swap');
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #C4B297;
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .plate {
+    background: #402D25 center/cover no-repeat;
+    background-image: linear-gradient(180deg, transparent 40%, rgba(64,45,37,.55)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect fill='%23653F2A' width='40' height='40'/%3E%3C/svg%3E");
+    display: grid;
+    place-items: end center;
+    padding: 48px;
+  }
+  .plate h1 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #E4D9CA;
+    font-size: 64px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.05;
+  }
+  .caption {
+    background: #E4D9CA;
+    color: #402D25;
+    padding: 36px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    font-family: 'Manrope', sans-serif;
+  }
+  .caption p { font-size: 18px; max-width: 42ch; }
+  .caption button {
+    background: #653F2A; color: #E4D9CA; border: 0;
+    padding: 14px 24px; font: 600 15px Manrope, sans-serif; white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div class="plate">
+    <h1>Beatriz<br/>Formatura Militar</h1>
+  </div>
+  <div class="caption">
+    <p>10/12/2026 · Solenidade 19h · Pós 21h — confirme sua presença no pós.</p>
+    <button>Confirmar presença</button>
+  </div>
+</body>
+</html>

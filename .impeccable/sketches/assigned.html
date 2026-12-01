@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap');
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1440px; height: 900px; overflow: hidden;
+    background: #402D25;
+    font-family: 'Libre Baskerville', serif;
+    color: #402D25;
+    display: grid;
+    place-items: center;
+  }
+  .book {
+    width: 1180px; height: 780px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #E4D9CA;
+    box-shadow: 0 40px 80px rgba(0,0,0,.45);
+  }
+  .verso {
+    background: linear-gradient(90deg, #653F2A 0%, #402D25 12%, #653F2A 100%);
+    color: #E4D9CA;
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .verso h1 {
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .verso p { font-family: 'Source Sans 3', sans-serif; font-size: 18px; opacity: .85; max-width: 28ch; }
+  .recto {
+    padding: 56px 64px;
+    border-left: 1px solid #C4B297;
+    background:
+      repeating-linear-gradient(
+        transparent,
+        transparent 39px,
+        rgba(101,63,42,.18) 39px,
+        rgba(101,63,42,.18) 40px
+      ),
+      #E4D9CA;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .recto .date { font-size: 28px; }
+  .recto .entry { font-family: 'Source Sans 3', sans-serif; font-size: 17px; padding-top: 4px; }
+  .recto .entry strong { font-family: 'Libre Baskerville', serif; display: block; font-size: 22px; margin-bottom: 4px; }
+  .cta {
+    margin-top: auto;
+    align-self: flex-start;
+    background: #653F2A;
+    color: #E4D9CA;
+    border: 0;
+    padding: 14px 28px;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="book">
+    <div class="verso">
+      <div>
+        <h1>Solenidade Militar de Formatura</h1>
+        <p style="margin-top:20px">Beatriz convida você a celebrar este dia.</p>
+      </div>
+      <p>10 de dezembro de 2026</p>
+    </div>
+    <div class="recto">
+      <div class="date">Livro de presença</div>
+      <div class="entry"><strong>Solenidade · 19h</strong>Ginásio ASBAC, Brasília</div>
+      <div class="entry"><strong>Pós · 21h</strong>Confirme nome e sobrenome</div>
+      <button class="cta">Assinar confirmação do pós</button>
+    </div>
+  </div>
+</body>
+</html>
