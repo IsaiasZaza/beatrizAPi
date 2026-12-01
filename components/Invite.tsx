@@ -79,8 +79,8 @@ export default function Invite() {
                   <dd>21h</dd>
                 </div>
               </dl>
-              <a className="ink-button" href="#confirmacao">
-                Confirmar presença no jantar
+              <a className="ink-button" href="#dia">
+                Ver solenidade e jantar
               </a>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default function Invite() {
 
       <Clothesline />
 
-      <section className="sheet day" aria-labelledby="dia-titulo">
+      <section className="sheet day" id="dia" aria-labelledby="dia-titulo">
         <div className="sheet-inner">
           <h2 id="dia-titulo">O dia</h2>
           <p className="day-date">10 de dezembro de 2026</p>
@@ -175,11 +175,15 @@ export default function Invite() {
         <div className="sheet-inner rsvp-layout">
           <div className="rsvp-copy">
             <p className="rsvp-script">O jantar</p>
-            <h2 id="rsvp-titulo">Confirme seu nome</h2>
+            <h2 id="rsvp-titulo">Assine seu nome</h2>
             <p className="lead">
-              21h. Escreva nome e sobrenome. A confirmação é somente para o
+              21h. Escreva nome e sobrenome. A assinatura é somente para o
               jantar.
             </p>
+            <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">
+              <MapPin />
+              Localização do jantar
+            </a>
           </div>
           <RsvpForm />
         </div>

@@ -13,26 +13,37 @@ type Status = "idle" | "loading" | "success" | "error";
 
 const MSG_CURTO = "Informe nome e sobrenome com pelo menos 2 letras.";
 const MSG_REDE = "Não foi possível registrar agora. Tente de novo.";
+const MSG_DESFAZER = "Não foi possível desfazer agora. Tente de novo.";
+
+type Assinatura = {
+  id: string;
+  nome: string;
+  sobrenome: string;
+  desfazer: string;
+};
 
 export default function RsvpForm() {
   const [nome, setNome] = useState("");
   const [sobrenome, setSobrenome] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
-  const [assinatura, setAssinatura] = useState<string | null>(null);
+  const [assinatura, setAssinatura] = useState<Assinatura | null>(null);
+  const [desfazendo, setDesfazendo] = useState(false);
+  const [aviso, setAviso] = useState("");
   const fecharRef = useRef<HTMLButtonElement>(null);
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!assinatura) return;
     const voltar = document.activeElement as HTMLElement | null;
     fecharRef.current?.focus();
-    const timer = window.setTimeout(() => setAssinatura(null), 4000);
+    timerRef.current = window.setTimeout(() => setAssinatura(null), 8000);
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setAssinatura(null);
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(timer);
+      if (timerRef.current) window.clearTimeout(timerRef.current);
       window.removeEventListener("keydown", onKey);
       voltar?.focus();
     };
@@ -71,12 +82,18 @@ export default function RsvpForm() {
       });
       const dados = await resposta.json().catch(() => null);
 
-      if (resposta.status === 201 && dados?.nome && dados?.sobrenome) {
+      if (resposta.status === 201 && dados?.nome && dados?.sobrenome && dados?.id && dados?.desfazer) {
         setStatus("idle");
         setMessage("");
+        setAviso("");
         setNome("");
         setSobrenome("");
-        setAssinatura(`${dados.nome} ${dados.sobrenome}`);
+        setAssinatura({
+          id: String(dados.id),
+          nome: dados.nome,
+          sobrenome: dados.sobrenome,
+          desfazer: String(dados.desfazer),
+        });
         return;
       }
 
@@ -99,6 +116,30 @@ export default function RsvpForm() {
     } catch {
       setStatus("error");
       setMessage(MSG_REDE);
+    }
+  }
+
+  async function desfazer() {
+    if (!assinatura || desfazendo) return;
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    setDesfazendo(true);
+    setAviso("");
+    try {
+      const resposta = await fetch(`/api/confirmacoes/${assinatura.id}`, {
+        method: "DELETE",
+        headers: { "X-Desfazer": assinatura.desfazer },
+      });
+      if (resposta.status === 204) {
+        setNome(assinatura.nome);
+        setSobrenome(assinatura.sobrenome);
+        setAssinatura(null);
+        return;
+      }
+      setAviso(MSG_DESFAZER);
+    } catch {
+      setAviso(MSG_DESFAZER);
+    } finally {
+      setDesfazendo(false);
     }
   }
 
@@ -142,7 +183,7 @@ export default function RsvpForm() {
       </label>
 
       <button type="submit" className="ink-button" disabled={status === "loading"}>
-        {status === "loading" ? "Assinando…" : "Assinar confirmação do jantar"}
+        {status === "loading" ? "Assinando…" : "Assinar o jantar"}
       </button>
 
       <p
@@ -156,7 +197,7 @@ export default function RsvpForm() {
       </p>
 
       {assinatura ? (
-        <div className="sign-layer" onClick={() => setAssinatura(null)}>
+        <div className="sign-layer" onClick={() => { if (!desfazendo) setAssinatura(null); }}>
           <div
             className="sign-modal"
             role="dialog"
@@ -176,8 +217,14 @@ export default function RsvpForm() {
               </svg>
             </button>
             <h2 id="sign-titulo">Assinatura confirmada</h2>
-            <p className="sign-name">{assinatura}</p>
-            <p>Sua presença no jantar das 21h foi anotada.</p>
+            <p className="sign-name">{assinatura.nome} {assinatura.sobrenome}</p>
+            <p className="sign-note">Sua presença no jantar das 21h foi anotada.</p>
+            <button type="button" className="sign-undo" onClick={desfazer} disabled={desfazendo}>
+              {desfazendo ? "Desfazendo…" : "Desfazer assinatura"}
+            </button>
+            <p className="sign-alert" role="status">
+              {aviso}
+            </p>
           </div>
         </div>
       ) : null}

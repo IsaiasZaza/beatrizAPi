@@ -496,6 +496,22 @@ img {
   margin-top: 0.35rem;
 }
 
+.rsvp-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 0.85rem;
+  color: var(--brown);
+  font-weight: 700;
+  text-underline-offset: 0.22em;
+}
+
+.rsvp-copy a svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
 .rsvp-form {
   display: grid;
   gap: 1.35rem;
@@ -620,10 +636,36 @@ img {
   color: var(--brown);
 }
 
-.sign-modal p:last-child {
+.sign-note {
   margin: 0.75rem 0 0;
   max-width: 28ch;
   color: var(--brown);
+}
+
+.sign-undo {
+  margin-top: 1rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.sign-undo:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.sign-alert {
+  min-height: 1.3em;
+  margin: 0.4rem 0 0;
+  color: #7a1f14;
 }
 
 .page-shell {
