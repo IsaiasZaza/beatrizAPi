@@ -2,46 +2,34 @@ import Image from "next/image";
 
 const PHOTOS = [
   {
-    src: "/fotos/infancia-vestido.jpg",
+    src: "/fotos/vestidonormal.jpeg",
     alt: "Beatriz criança, de vestido rosa e coroa",
-    caption: "Pequena",
     position: "center 32%",
   },
   {
-    src: "/fotos/infancia-formatura.jpg",
+    src: "/fotos/formatura.jpeg",
     alt: "Beatriz criança, de beca e capelo vermelhos",
-    caption: "Primeira formatura",
     position: "center 14%",
   },
   {
     src: "/fotos/infancia-escola.jpg",
     alt: "Beatriz criança de uniforme escolar, com mochila",
-    caption: "Colégio",
     position: "center 22%",
   },
   {
     src: "/fotos/infancia-ballet.png",
     alt: "Beatriz criança de collant azul",
-    caption: "Ballet",
     position: "center 18%",
   },
   {
     src: "/fotos/infancia-familia.png",
     alt: "Beatriz criança com a família, segurando o diploma",
-    caption: "Família",
     position: "center 36%",
   },
   {
     src: "/fotos/infancia-diploma.png",
     alt: "Beatriz criança mostrando o diploma",
-    caption: "Diploma",
     position: "center 30%",
-  },
-  {
-    src: "/fotos/infancia-beca.jpg",
-    alt: "Foto de formatura infantil da Beatriz no diploma",
-    caption: "A beca",
-    position: "center 42%",
   },
 ];
 
@@ -49,7 +37,7 @@ function Strip({ hidden = false }: { hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined}>
       {PHOTOS.map((photo) => (
-        <li key={photo.caption}>
+        <li>
           <svg className="pin" viewBox="0 0 36 64" aria-hidden="true">
             <path d="M10 6c0 8-2 14-1 24l3 30 6-30c1-10-1-16-1-24 0-3-2-4-3.5-4S10 3 10 6Z" fill="#e2c48a" />
             <path d="M26 6c0 8 2 14 1 24l-3 30-6-30c-1-10 1-16 1-24 0-3 2-4 3.5-4S26 3 26 6Z" fill="#c49658" />
@@ -68,7 +56,6 @@ function Strip({ hidden = false }: { hidden?: boolean }) {
                 objectFit: "cover",
               }}
             />
-            <figcaption>{photo.caption}</figcaption>
           </figure>
         </li>
       ))}

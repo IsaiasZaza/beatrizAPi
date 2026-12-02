@@ -69,8 +69,7 @@ export default function Invite() {
 
               <h1>Solenidade militar de formatura</h1>
               <p className="hero-message">
-                Com alegria e orgulho, convido você à solenidade das 19h e ao
-                jantar das 21h.
+                Com alegria e orgulho, convido você a participar da minha solenidade de formatura e ao jantar de comemoração.
               </p>
               <dl className="hero-facts">
                 <div>
@@ -87,7 +86,7 @@ export default function Invite() {
                 </div>
               </dl>
               <a className="ink-button" href="#dia">
-                Ver solenidade e jantar
+                Mais informações
               </a>
             </div>
           </div>

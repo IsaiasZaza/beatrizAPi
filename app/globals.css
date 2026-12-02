@@ -899,8 +899,10 @@ img {
   }
 
   .hero-facts {
+    flex-direction: column;
+    width: auto;
     margin-top: 1.05rem;
-    gap: 1rem 1.6rem;
+    gap: 0.95rem;
   }
 
   .hero-copy .ink-button {
