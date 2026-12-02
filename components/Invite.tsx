@@ -28,8 +28,9 @@ export default function Invite() {
 
       const mm = gsap.matchMedia();
       mm.add("(min-width: 901px)", () => {
-        gsap.from(".hero-photo", { scale: 1.14, duration: 1.8, ease: "power2.out" });
-        gsap.to(".hero-photo", {
+        // Anima o wrapper, não a <img>: transform em img some no Safari/iPhone.
+        gsap.from(".hero-photo-wrap", { scale: 1.14, duration: 1.8, ease: "power2.out" });
+        gsap.to(".hero-photo-wrap", {
           yPercent: 8,
           ease: "none",
           scrollTrigger: {
@@ -91,15 +92,18 @@ export default function Invite() {
             </div>
           </div>
           <div className="hero-frame">
-            <Image
-              className="hero-photo"
-              src="/fotos/hero.jpg"
-              alt="Beatriz de uniforme branco, sorrindo, em frente ao pátio da formatura"
-              fill
-              priority
-              sizes="(max-width: 900px) 100vw, 50vw"
-              quality={85}
-            />
+            <div className="hero-photo-wrap">
+              <Image
+                className="hero-photo"
+                src="/fotos/hero.jpg"
+                alt="Beatriz de uniforme branco, sorrindo, em frente ao pátio da formatura"
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 50vw"
+                quality={85}
+                unoptimized
+              />
+            </div>
           </div>
         </div>
       </section>
