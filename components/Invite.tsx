@@ -107,17 +107,16 @@ export default function Invite() {
 
       <section className="sheet day" id="dia" aria-labelledby="dia-titulo">
         <div className="sheet-inner">
-          <h2 id="dia-titulo">O dia</h2>
+          <h2 id="dia-titulo">Data</h2>
           <p className="day-date">10 de dezembro de 2026</p>
           <ol className="program">
             <li>
               <time dateTime="2026-12-10T19:00">19h</time>
               <div>
-                <h3>Solenidade</h3>
+                <h3>Solenidade Militar</h3>
                 <p>
                   Ginásio de Esportes do Clube ASBAC, Setor de Clubes Esportivos
-                  Sul, Trecho 2, conjunto 31, Brasília–DF, para formandos e
-                  convidados.
+                  Sul, Trecho 2, conjunto 31, Brasília–DF.
                 </p>
                 <a href={LINKS.solenidade} target="_blank" rel="noopener noreferrer">
                   <MapPin />
@@ -129,7 +128,7 @@ export default function Invite() {
               <time dateTime="2026-12-10T21:00">21h</time>
               <div>
                 <h3>Jantar</h3>
-                <p>A localização está no mapa.</p>
+                <p>St. de Clubes Esportivos Sul Trecho 2 Ícone Parque Conjunto 36, Parte C 301 - Asa Sul, Brasília</p>
                 <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">
                   <MapPin />
                   Localização do jantar
@@ -147,7 +146,7 @@ export default function Invite() {
               fill
               src="/fotos/sorriso.jpg"
               alt="Beatriz sorrindo, de perfil, com as bandeiras ao fundo"
-              sizes="(max-width: 900px) 100vw, 34vw"
+              sizes="(max-width: 900px) 100vw, 50vw"
             />
           </figure>
           <figure className="shot-perfil">
@@ -155,23 +154,7 @@ export default function Invite() {
               fill
               src="/fotos/perfil.jpg"
               alt="Beatriz olhando por cima do ombro, de boina e farda branca"
-              sizes="(max-width: 900px) 100vw, 33vw"
-            />
-          </figure>
-          <figure className="shot-catedral">
-            <Image
-              fill
-              src="/fotos/catedral.jpg"
-              alt="Beatriz em continência sob a cobertura da Catedral de Brasília"
-              sizes="(max-width: 900px) 100vw, 33vw"
-            />
-          </figure>
-          <figure className="gallery-wide shot-turma">
-            <Image
-              fill
-              src="/fotos/turma.jpg"
-              alt="Turma de formandos diante da Catedral de Brasília"
-              sizes="100vw"
+              sizes="(max-width: 900px) 100vw, 50vw"
             />
           </figure>
         </div>

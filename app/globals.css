@@ -430,9 +430,9 @@ img {
 
 .gallery {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.4rem;
-  padding: 0 0.4rem 0.4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  padding: 0;
   background: var(--espresso);
 }
 
@@ -440,7 +440,9 @@ img {
   position: relative;
   margin: 0;
   overflow: hidden;
-  height: min(72vh, 640px);
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 3 / 4;
   background: #241612;
 }
 
@@ -449,24 +451,11 @@ img {
 }
 
 .shot-sorriso img {
-  object-position: center 28%;
+  object-position: center 42%;
 }
 
 .shot-perfil img {
-  object-position: center 20%;
-}
-
-.shot-catedral img {
-  object-position: center 62%;
-}
-
-.gallery figure.gallery-wide {
-  grid-column: 1 / -1;
-  height: min(52vh, 460px);
-}
-
-.shot-turma img {
-  object-position: center 42%;
+  object-position: center 48%;
 }
 
 .rsvp .sheet-inner {
@@ -909,10 +898,6 @@ img {
     margin-top: 0.95rem;
   }
 
-  .shot-perfil img {
-    object-position: center 70%;
-  }
-
   .hero-photo {
     object-fit: contain;
     object-position: center;
@@ -943,11 +928,7 @@ img {
   }
 
   .gallery figure {
-    height: 72vw;
-  }
-
-  .gallery figure.gallery-wide {
-    height: 58vw;
+    aspect-ratio: 3 / 4;
   }
 }
 
