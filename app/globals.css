@@ -553,8 +553,8 @@ img[data-nimg="fill"] {
   border-radius: 0;
   background: transparent;
   padding: 0.35rem 0.1rem 0.55rem;
-  font-family: var(--font-bodoni), "Times New Roman", serif;
-  font-size: 1.15rem;
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+  font-size: 1rem;
   color: var(--espresso);
   caret-color: var(--brown);
 }
