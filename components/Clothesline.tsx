@@ -37,7 +37,7 @@ function Strip({ hidden = false }: { hidden?: boolean }) {
   return (
     <ul aria-hidden={hidden || undefined}>
       {PHOTOS.map((photo) => (
-        <li>
+        <li key={photo.src}>
           <svg className="pin" viewBox="0 0 36 64" aria-hidden="true">
             <path d="M10 6c0 8-2 14-1 24l3 30 6-30c1-10-1-16-1-24 0-3-2-4-3.5-4S10 3 10 6Z" fill="#e2c48a" />
             <path d="M26 6c0 8 2 14 1 24l-3 30-6-30c-1-10 1-16 1-24 0-3 2-4 3.5-4S26 3 26 6Z" fill="#c49658" />
