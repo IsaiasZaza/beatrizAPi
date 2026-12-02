@@ -26,9 +26,23 @@ export default function Invite() {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       if (motion.matches) return;
 
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 901px)", () => {
+        gsap.from(".hero-photo", { scale: 1.14, duration: 1.8, ease: "power2.out" });
+        gsap.to(".hero-photo", {
+          yPercent: 8,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".hero",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.6,
+          },
+        });
+      });
+
       const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
       intro
-        .from(".hero-photo", { scale: 1.14, duration: 1.8, ease: "power2.out" })
         .from(
           ".hero-copy-inner > :not(.ink-button)",
           { y: 36, autoAlpha: 0, duration: 0.85, stagger: 0.1 },
@@ -36,20 +50,12 @@ export default function Invite() {
         )
         .from(".hero-copy-inner > .ink-button", { autoAlpha: 0, duration: 0.6 }, 0.7);
 
-      gsap.to(".hero-photo", {
-        yPercent: 8,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.6,
-        },
-      });
-
       const refresh = () => ScrollTrigger.refresh();
       window.addEventListener("load", refresh);
-      return () => window.removeEventListener("load", refresh);
+      return () => {
+        window.removeEventListener("load", refresh);
+        mm.revert();
+      };
     },
     { scope: root },
   );
@@ -60,7 +66,7 @@ export default function Invite() {
         <div className="hero-stage">
           <div className="hero-copy">
             <div className="hero-copy-inner">
-              <p className="hero-script">Beatriz</p>
+
               <h1>Solenidade militar de formatura</h1>
               <p className="hero-message">
                 Com alegria e orgulho, convido você à solenidade das 19h e ao

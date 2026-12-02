@@ -875,8 +875,9 @@ img {
   }
 
   .hero-frame {
-    height: 38svh;
-    min-height: 38svh;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 768 / 1024;
     order: -1;
   }
 
@@ -885,24 +886,25 @@ img {
   }
 
   .hero-copy {
-    padding: 0.85rem 1.25rem 1.7rem;
+    padding: 1.25rem 1.25rem 1.9rem;
   }
 
   .hero-copy h1 {
     font-size: 1.85rem;
+    margin-top: 0.65rem;
   }
 
   .hero-message {
-    margin-top: 0.4rem;
+    margin-top: 0.75rem;
   }
 
   .hero-facts {
-    margin-top: 0.65rem;
-    gap: 0.7rem 1.4rem;
+    margin-top: 1.05rem;
+    gap: 1rem 1.6rem;
   }
 
   .hero-copy .ink-button {
-    margin-top: 0.4rem;
+    margin-top: 0.95rem;
   }
 
   .shot-perfil img {
@@ -910,7 +912,8 @@ img {
   }
 
   .hero-photo {
-    object-position: center 22%;
+    object-fit: contain;
+    object-position: center;
   }
 
   .hero-copy h1 {
