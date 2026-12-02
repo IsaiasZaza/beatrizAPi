@@ -106,13 +106,6 @@ export default function Clothesline() {
           <Strip hidden />
         </div>
       </div>
-      <div className="line-bar">
-        <label className="line-control">
-          <input className="line-pause" type="checkbox" />
-          <span className="when-play">Pausar</span>
-          <span className="when-paused">Continuar</span>
-        </label>
-      </div>
     </section>
   );
 }
