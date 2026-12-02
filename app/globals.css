@@ -82,7 +82,6 @@ img {
 .hero-photo {
   object-fit: cover;
   object-position: 54% 28%;
-  will-change: transform;
 }
 
 .hero-copy {
@@ -914,8 +913,8 @@ img {
   }
 
   .hero-photo {
-    object-fit: contain;
-    object-position: center;
+    object-fit: cover;
+    object-position: center 22%;
   }
 
   .hero-copy h1 {
@@ -950,10 +949,6 @@ img {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .hero-photo {
-    will-change: auto;
   }
 
   .line-viewport {

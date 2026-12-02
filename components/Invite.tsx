@@ -98,6 +98,7 @@ export default function Invite() {
               fill
               priority
               sizes="(max-width: 900px) 100vw, 50vw"
+              quality={85}
             />
           </div>
         </div>
