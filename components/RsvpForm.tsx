@@ -11,20 +11,37 @@ export type Confirmado = {
 
 type Status = "idle" | "loading" | "success" | "error";
 
-const MSG_CURTO = "Informe nome e sobrenome com pelo menos 2 letras.";
+const MSG_CURTO = "Informe o nome completo com pelo menos nome e sobrenome.";
 const MSG_REDE = "Não foi possível registrar agora. Tente de novo.";
 const MSG_DESFAZER = "Não foi possível desfazer agora. Tente de novo.";
 
 type Assinatura = {
   id: string;
-  nome: string;
-  sobrenome: string;
+  nomeCompleto: string;
   desfazer: string;
 };
 
+function partirNome(completo: string) {
+  const limpo = completo.trim().replace(/\s+/g, " ");
+  const partes = limpo.split(" ").filter(Boolean);
+  if (partes.length < 2) return null;
+
+  const nome = partes[0];
+  const sobrenome = partes.slice(1).join(" ");
+  if (
+    nome.length < 2 ||
+    sobrenome.length < 2 ||
+    nome.length > 80 ||
+    sobrenome.length > 220
+  ) {
+    return null;
+  }
+
+  return { nome, sobrenome, completo: limpo };
+}
+
 export default function RsvpForm() {
-  const [nome, setNome] = useState("");
-  const [sobrenome, setSobrenome] = useState("");
+  const [nomeCompleto, setNomeCompleto] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
   const [assinatura, setAssinatura] = useState<Assinatura | null>(null);
@@ -60,15 +77,8 @@ export default function RsvpForm() {
     setStatus("loading");
     setMessage("");
 
-    const nomeLimpo = nome.trim().replace(/\s+/g, " ");
-    const sobrenomeLimpo = sobrenome.trim().replace(/\s+/g, " ");
-
-    if (
-      nomeLimpo.length < 2 ||
-      sobrenomeLimpo.length < 2 ||
-      nomeLimpo.length > 80 ||
-      sobrenomeLimpo.length > 80
-    ) {
+    const partes = partirNome(nomeCompleto);
+    if (!partes) {
       setStatus("error");
       setMessage(MSG_CURTO);
       return;
@@ -78,7 +88,7 @@ export default function RsvpForm() {
       const resposta = await fetch("/api/confirmacoes", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nome: nomeLimpo, sobrenome: sobrenomeLimpo }),
+        body: JSON.stringify({ nome: partes.nome, sobrenome: partes.sobrenome }),
       });
       const dados = await resposta.json().catch(() => null);
 
@@ -86,12 +96,10 @@ export default function RsvpForm() {
         setStatus("success");
         setMessage("");
         setAviso("");
-        setNome("");
-        setSobrenome("");
+        setNomeCompleto("");
         setAssinatura({
           id: String(dados.id),
-          nome: dados.nome,
-          sobrenome: dados.sobrenome,
+          nomeCompleto: `${dados.nome} ${dados.sobrenome}`.trim(),
           desfazer: String(dados.desfazer),
         });
         return;
@@ -130,8 +138,7 @@ export default function RsvpForm() {
         headers: { "X-Desfazer": assinatura.desfazer },
       });
       if (resposta.status === 204) {
-        setNome(assinatura.nome);
-        setSobrenome(assinatura.sobrenome);
+        setNomeCompleto(assinatura.nomeCompleto);
         setStatus("idle");
         setAssinatura(null);
         return;
@@ -147,41 +154,26 @@ export default function RsvpForm() {
   return (
     <form className="rsvp-form" onSubmit={onSubmit} noValidate>
       <label className="ruled-field">
-        <span>Nome</span>
+        <span>Nome Completo</span>
         <input
-          name="nome"
-          autoComplete="given-name"
-          value={nome}
+          name="nomeCompleto"
+          autoComplete="name"
+          value={nomeCompleto}
           onChange={(e) => {
-            setNome(e.target.value);
+            setNomeCompleto(e.target.value);
             limparErro();
           }}
           required
-          minLength={2}
-          maxLength={80}
+          minLength={5}
+          maxLength={300}
           disabled={status === "loading"}
           aria-invalid={status === "error"}
-          aria-describedby={status === "error" ? "rsvp-erro" : undefined}
+          aria-describedby={status === "error" ? "rsvp-obs rsvp-erro" : "rsvp-obs"}
         />
       </label>
-      <label className="ruled-field">
-        <span>Sobrenome</span>
-        <input
-          name="sobrenome"
-          autoComplete="family-name"
-          value={sobrenome}
-          onChange={(e) => {
-            setSobrenome(e.target.value);
-            limparErro();
-          }}
-          required
-          minLength={2}
-          maxLength={80}
-          disabled={status === "loading"}
-          aria-invalid={status === "error"}
-          aria-describedby={status === "error" ? "rsvp-erro" : undefined}
-        />
-      </label>
+      <p id="rsvp-obs" className="rsvp-obs">
+        Obs: informe o nome dos acompanhantes que irão com você.
+      </p>
 
       <button type="submit" className="ink-button" disabled={status === "loading"}>
         {status === "loading" ? "Confirmando…" : "Confirmar a ida para o jantar"}
@@ -218,7 +210,7 @@ export default function RsvpForm() {
               </svg>
             </button>
             <h2 id="sign-titulo">Ida confirmada</h2>
-            <p className="sign-name">{assinatura.nome} {assinatura.sobrenome}</p>
+            <p className="sign-name">{assinatura.nomeCompleto}</p>
             <p className="sign-note">Sua presença no jantar das 21h foi anotada.</p>
             <button type="button" className="sign-undo" onClick={desfazer} disabled={desfazendo}>
               {desfazendo ? "Desfazendo…" : "Desfazer confirmação"}

@@ -13,7 +13,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const LINKS = {
   culto: "https://share.google/91E6NCeo8Rjz46qrt",
-  pos: "https://share.google/q0Ar1nFm5wNKgVg0W",
+  pos: "https://www.google.com/maps/search/?api=1&query=Coco%20Bambu%20Lago%20Sul%20Bras%C3%ADlia%20DF",
   solenidade:
     "https://www.google.com/maps/search/?api=1&query=Gin%C3%A1sio%20de%20Esportes%20do%20Clube%20ASBAC%20Setor%20de%20Clubes%20Esportivos%20Sul%20Trecho%202%20conjunto%2031%20Bras%C3%ADlia%20DF",
 };
@@ -128,7 +128,7 @@ export default function Invite() {
               <time dateTime="2026-12-10T21:00">21h</time>
               <div>
                 <h3>Jantar</h3>
-                <p>St. de Clubes Esportivos Sul Trecho 2 Ícone Parque Conjunto 36, Parte C 301 - Asa Sul, Brasília</p>
+                <p>Coco Bambu, Lago Sul, Brasília–DF.</p>
                 <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">
                   <MapPin />
                   Localização do jantar
@@ -164,11 +164,9 @@ export default function Invite() {
         <div className="sheet-inner rsvp-layout">
           <div className="rsvp-copy">
             <p className="rsvp-script">O jantar</p>
-            <h2 id="rsvp-titulo">Confirme seu nome</h2>
-            <p className="lead">
-              21h. Escreva nome e sobrenome. A confirmação é somente para o
-              jantar.
-            </p>
+            <h2 id="rsvp-titulo">Confirme sua presença</h2>
+            <p className="rsvp-where">Coco Bambu, Lago Sul, às 21h.</p>
+            <p className="lead">A confirmação é somente para o jantar.</p>
             <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">
               <MapPin />
               Localização do jantar
