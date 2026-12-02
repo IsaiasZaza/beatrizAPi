@@ -176,7 +176,7 @@ export default function RsvpForm() {
       </p>
 
       <button type="submit" className="ink-button" disabled={status === "loading"}>
-        {status === "loading" ? "Confirmando…" : "Confirmar a ida para o jantar"}
+        {status === "loading" ? "Confirmando…" : "Confirmar presença"}
       </button>
 
       <p
