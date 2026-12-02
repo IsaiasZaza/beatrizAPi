@@ -155,8 +155,9 @@ img {
   justify-content: center;
   gap: 0.45rem;
   margin-top: 1.35rem;
-  padding: 0.9rem 1.4rem;
+  padding: 0.85rem 1.55rem;
   border: 0;
+  border-radius: 999px;
   background: var(--cream);
   color: var(--espresso);
   font-family: var(--font-source), "Segoe UI", sans-serif;
@@ -342,8 +343,7 @@ img {
   padding: clamp(3.5rem, 8vw, 6rem) 0;
 }
 
-.sheet h2,
-.confirmados h2 {
+.sheet h2 {
   margin: 0;
   font-family: var(--font-bodoni), "Times New Roman", serif;
   font-weight: 500;
@@ -546,7 +546,7 @@ img {
 }
 
 .rsvp-form .ink-button {
-  justify-self: stretch;
+  justify-self: start;
   margin-top: 0.4rem;
   background: var(--brown);
   color: var(--cream);
@@ -668,49 +668,191 @@ img {
   color: #7a1f14;
 }
 
-.page-shell {
-  width: min(880px, calc(100% - 1.5rem));
+.lista {
+  min-height: 100svh;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 0.75rem 3rem;
+  background: var(--espresso);
+}
+
+.lista-folha {
+  width: min(680px, 100%);
   margin: 0 auto;
-  padding: 2.5rem 0 4rem;
-}
-
-.page-shell .section {
+  padding: clamp(2rem, 6vw, 3.5rem) clamp(1.2rem, 5vw, 3rem) clamp(1.6rem, 4vw, 2.6rem);
   background: var(--paper);
+  color: var(--espresso);
 }
 
-.page-shell .section-inner {
-  padding: clamp(2rem, 5vw, 3.5rem);
+.lista-script {
+  margin: 0;
+  font-family: var(--font-great-vibes), cursive;
+  font-size: clamp(2.8rem, 7vw, 3.8rem);
+  line-height: 0.85;
+  color: var(--brown);
 }
 
-.page-shell .day-grid {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
+.lista-folha h1 {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-bodoni), "Times New Roman", serif;
+  font-weight: 500;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  letter-spacing: -0.035em;
+  line-height: 0.95;
 }
 
-.page-shell .day-row {
-  display: grid;
-  grid-template-columns: 4rem 1fr;
-  gap: 1rem;
-  padding: 1.1rem 0;
+.lista-quando,
+.lista-aviso,
+.lista-vazio {
+  max-width: 36ch;
+  margin: 0.85rem 0 0;
+  color: var(--brown);
+}
+
+.lista-total {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 1.8rem 0 0;
+  padding-top: 1.35rem;
   border-top: 1px solid var(--rule);
 }
 
-.page-shell .day-row time {
+.lista-total strong {
   font-family: var(--font-bodoni), "Times New Roman", serif;
-  font-size: 1.4rem;
+  font-size: clamp(4.2rem, 12vw, 6.4rem);
+  font-weight: 500;
+  line-height: 0.8;
+  letter-spacing: -0.045em;
 }
 
-.page-shell .day-row h3 {
+.lista-total span {
+  color: var(--brown);
+}
+
+.lista-acesso {
+  max-width: 24rem;
+  margin-top: 1.8rem;
+}
+
+.lista-nomes {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0;
+}
+
+.lista-nome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1.25rem;
+  align-items: center;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.lista-nome h2 {
   margin: 0;
   font-family: var(--font-bodoni), "Times New Roman", serif;
   font-weight: 500;
-  font-size: 1.35rem;
+  font-size: clamp(1.45rem, 3vw, 1.85rem);
+  line-height: 1.1;
 }
 
-.page-shell .day-row p {
-  margin: 0.2rem 0 0;
+.lista-nome time {
+  display: block;
+  margin-top: 0.2rem;
   color: var(--brown);
+  font-size: 0.95rem;
+}
+
+.lista-tirar,
+.lista-manter,
+.lista-sair {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.35rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--brown);
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.lista-tirar:hover,
+.lista-manter:hover,
+.lista-sair:hover {
+  color: var(--espresso);
+}
+
+.lista-confirma {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.85rem;
+}
+
+.lista-confirma p {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+.lista-tirar-sim {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-family: var(--font-source), "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.lista-tirar-sim:hover {
+  background: var(--espresso);
+}
+
+.lista-tirar-sim:disabled,
+.lista-manter:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.lista-erro {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #7a1f14;
+}
+
+.lista-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  margin: 0.4rem 0 0;
+}
+
+.lista-folha .ink-button-link {
+  background: transparent;
+  color: var(--brown);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.lista-folha .ink-button-link:hover {
+  background: transparent;
+  color: var(--espresso);
+}
+
+@media (max-width: 560px) {
+  .lista-nome {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 900px) {

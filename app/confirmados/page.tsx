@@ -8,16 +8,30 @@ const SESSAO = "rsvp-admin-token";
 
 type Acesso = "fechado" | "carregando" | "aberto" | "negado" | "falha";
 
+function quando(valor: string) {
+  const data = new Date(valor);
+  if (Number.isNaN(data.getTime())) return "";
+  return data.toLocaleString("pt-BR", {
+    dateStyle: "short",
+    timeStyle: "short",
+  });
+}
+
 export default function ConfirmadosPage() {
   const [codigo, setCodigo] = useState("");
   const [acesso, setAcesso] = useState<Acesso>("fechado");
   const [rows, setRows] = useState<Confirmado[]>([]);
+  const [pendente, setPendente] = useState<string | null>(null);
+  const [apagando, setApagando] = useState<string | null>(null);
+  const [erroId, setErroId] = useState<string | null>(null);
   const pedido = useRef(0);
 
   const carregar = useCallback(async (valor: string) => {
     const atual = ++pedido.current;
     setAcesso("carregando");
     setRows([]);
+    setPendente(null);
+    setErroId(null);
 
     try {
       const resposta = await fetch("/api/confirmacoes", {
@@ -67,39 +81,138 @@ export default function ConfirmadosPage() {
     void carregar(valor);
   }
 
-  const lead =
-    acesso === "aberto"
-      ? rows.length === 0
-        ? "Ainda não há presenças confirmadas."
-        : `${rows.length} presença${rows.length === 1 ? "" : "s"} confirmada${rows.length === 1 ? "" : "s"}.`
-      : acesso === "carregando"
-        ? "Carregando a lista…"
-        : acesso === "falha"
-          ? "A lista não carregou."
-          : "A lista é restrita à anfitriã.";
+  function sair() {
+    sessionStorage.removeItem(SESSAO);
+    setCodigo("");
+    setRows([]);
+    setPendente(null);
+    setErroId(null);
+    setAcesso("fechado");
+  }
 
-  const nota =
-    acesso === "negado"
-      ? "O código não confere. Informe o código de acesso para ver os nomes."
-      : acesso === "falha"
-        ? "Não foi possível carregar a lista agora. Tente de novo."
-        : acesso === "aberto"
-          ? "Presenças do jantar, 21h, 10 de dezembro de 2026."
-          : acesso === "carregando"
-            ? "Buscando as presenças confirmadas."
-            : "Informe o código de acesso. Ele fica só nesta sessão do navegador.";
+  async function tirar(row: Confirmado) {
+    const valor = sessionStorage.getItem(SESSAO);
+    if (!valor || apagando) return;
+    setApagando(row.id);
+    setErroId(null);
+
+    try {
+      const resposta = await fetch(`/api/confirmacoes/${row.id}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${valor}` },
+      });
+
+      if (resposta.status === 401) {
+        sessionStorage.removeItem(SESSAO);
+        setRows([]);
+        setPendente(null);
+        setAcesso("negado");
+        return;
+      }
+
+      if (resposta.status === 204 || resposta.status === 404) {
+        setRows((atual) => atual.filter((item) => item.id !== row.id));
+        setPendente(null);
+        return;
+      }
+
+      setErroId(row.id);
+    } catch {
+      setErroId(row.id);
+    } finally {
+      setApagando(null);
+    }
+  }
+
+  const aberto = acesso === "aberto";
+  const total = rows.length;
 
   return (
-    <main className="page-shell">
-      <section className="section">
-        <div className="section-inner">
-          <h2>Confirmados do jantar · 21h</h2>
-          <p className="lead">{lead}</p>
-          <p className="note">{nota}</p>
+    <main className="lista">
+      <article className="lista-folha">
+        <p className="lista-script">Beatriz</p>
+        <h1>Quem vem ao jantar</h1>
+        <p className="lista-quando">21h, 10 de dezembro de 2026.</p>
 
-          <form className="rsvp-form" onSubmit={onSubmit} style={{ marginTop: "1.5rem" }}>
+        {aberto ? (
+          <p className="lista-total">
+            <strong>{total}</strong>
+            <span>
+              {total === 1 ? "presença confirmada" : "presenças confirmadas"}
+            </span>
+          </p>
+        ) : (
+          <p className="lista-aviso">
+            {acesso === "carregando"
+              ? "Buscando a lista."
+              : acesso === "negado"
+                ? "O código não confere. Informe o código de acesso para ver os nomes."
+                : acesso === "falha"
+                  ? "Não foi possível carregar a lista agora. Tente de novo."
+                  : "A lista é restrita à anfitriã. O código fica só nesta sessão do navegador."}
+          </p>
+        )}
+
+        {aberto ? (
+          total === 0 ? (
+            <p className="lista-vazio">Ninguém confirmou a ida ainda.</p>
+          ) : (
+            <ol className="lista-nomes">
+              {rows.map((row) => {
+                const abertoPergunta = pendente === row.id;
+                const ocupado = apagando === row.id;
+                return (
+                  <li className="lista-nome" key={row.id}>
+                    <div>
+                      <h2>
+                        {row.nome} {row.sobrenome}
+                      </h2>
+                      <time dateTime={row.createdAt}>{quando(row.createdAt)}</time>
+                    </div>
+                    {abertoPergunta ? (
+                      <div className="lista-confirma">
+                        <p>Tirar {row.nome} da lista?</p>
+                        <button
+                          type="button"
+                          className="lista-tirar-sim"
+                          disabled={ocupado}
+                          onClick={() => void tirar(row)}
+                        >
+                          {ocupado ? "Tirando…" : "Tirar"}
+                        </button>
+                        <button
+                          type="button"
+                          className="lista-manter"
+                          disabled={ocupado}
+                          onClick={() => setPendente(null)}
+                        >
+                          Manter
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        className="lista-tirar"
+                        onClick={() => {
+                          setErroId(null);
+                          setPendente(row.id);
+                        }}
+                      >
+                        Tirar da lista
+                      </button>
+                    )}
+                    {erroId === row.id ? (
+                      <p className="lista-erro">Não foi possível tirar agora. Tente de novo.</p>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ol>
+          )
+        ) : (
+          <form className="rsvp-form lista-acesso" onSubmit={onSubmit}>
             <label className="ruled-field">
-              <span>Acesso da anfitriã</span>
+              <span>Código de acesso</span>
               <input
                 name="acesso"
                 type="password"
@@ -112,38 +225,22 @@ export default function ConfirmadosPage() {
               />
             </label>
             <button type="submit" className="ink-button" disabled={acesso === "carregando"}>
-              Ver confirmados
+              {acesso === "carregando" ? "Buscando…" : "Ver a lista"}
             </button>
           </form>
+        )}
 
-          {acesso === "aberto" ? (
-            <ol className="day-grid" style={{ listStyle: "none", padding: 0, margin: 0 }}>
-              {rows.map((row, index) => (
-                <li className="day-row" key={row.id}>
-                  <time>{String(index + 1).padStart(2, "0")}</time>
-                  <div>
-                    <h3>
-                      {row.nome} {row.sobrenome}
-                    </h3>
-                    <p>
-                      {new Date(row.createdAt).toLocaleString("pt-BR", {
-                        dateStyle: "short",
-                        timeStyle: "short",
-                      })}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+        <p className="lista-rodape">
+          <Link className="ink-button-link" href="/#confirmacao">
+            Voltar ao convite
+          </Link>
+          {aberto ? (
+            <button type="button" className="lista-sair" onClick={sair}>
+              Sair
+            </button>
           ) : null}
-
-          <p style={{ marginTop: "2rem" }}>
-            <Link className="ink-button-link" href="/#confirmacao">
-              Voltar ao convite
-            </Link>
-          </p>
-        </div>
-      </section>
+        </p>
+      </article>
     </main>
   );
 }

@@ -123,7 +123,7 @@ export default function Invite() {
               <time dateTime="2026-12-10T21:00">21h</time>
               <div>
                 <h3>Jantar</h3>
-                <p>O lugar do jantar abre no mapa.</p>
+                <p>A localização está no mapa.</p>
                 <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">
                   <MapPin />
                   Localização do jantar
@@ -175,9 +175,9 @@ export default function Invite() {
         <div className="sheet-inner rsvp-layout">
           <div className="rsvp-copy">
             <p className="rsvp-script">O jantar</p>
-            <h2 id="rsvp-titulo">Assine seu nome</h2>
+            <h2 id="rsvp-titulo">Confirme seu nome</h2>
             <p className="lead">
-              21h. Escreva nome e sobrenome. A assinatura é somente para o
+              21h. Escreva nome e sobrenome. A confirmação é somente para o
               jantar.
             </p>
             <a href={LINKS.pos} target="_blank" rel="noopener noreferrer">

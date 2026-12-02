@@ -83,7 +83,7 @@ export default function RsvpForm() {
       const dados = await resposta.json().catch(() => null);
 
       if (resposta.status === 201 && dados?.nome && dados?.sobrenome && dados?.id && dados?.desfazer) {
-        setStatus("idle");
+        setStatus("success");
         setMessage("");
         setAviso("");
         setNome("");
@@ -132,6 +132,7 @@ export default function RsvpForm() {
       if (resposta.status === 204) {
         setNome(assinatura.nome);
         setSobrenome(assinatura.sobrenome);
+        setStatus("idle");
         setAssinatura(null);
         return;
       }
@@ -183,7 +184,7 @@ export default function RsvpForm() {
       </label>
 
       <button type="submit" className="ink-button" disabled={status === "loading"}>
-        {status === "loading" ? "Assinando…" : "Assinar o jantar"}
+        {status === "loading" ? "Confirmando…" : "Confirmar a ida para o jantar"}
       </button>
 
       <p
@@ -216,11 +217,11 @@ export default function RsvpForm() {
                 <path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </button>
-            <h2 id="sign-titulo">Assinatura confirmada</h2>
+            <h2 id="sign-titulo">Ida confirmada</h2>
             <p className="sign-name">{assinatura.nome} {assinatura.sobrenome}</p>
             <p className="sign-note">Sua presença no jantar das 21h foi anotada.</p>
             <button type="button" className="sign-undo" onClick={desfazer} disabled={desfazendo}>
-              {desfazendo ? "Desfazendo…" : "Desfazer assinatura"}
+              {desfazendo ? "Desfazendo…" : "Desfazer confirmação"}
             </button>
             <p className="sign-alert" role="status">
               {aviso}
