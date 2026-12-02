@@ -165,7 +165,7 @@ img {
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  transition: background 180ms ease, transform 180ms ease;
+  transition: background 180ms ease;
 }
 
 .ink-button:hover,
@@ -175,7 +175,7 @@ img {
 
 .ink-button:active,
 .ink-button-link:active {
-  transform: translateY(1px);
+  background: var(--tan);
 }
 
 .ink-button:disabled {
@@ -885,7 +885,7 @@ img {
   }
 
   .hero-copy {
-    padding: 0.85rem 1.25rem 0.9rem;
+    padding: 0.85rem 1.25rem 1.7rem;
   }
 
   .hero-copy h1 {

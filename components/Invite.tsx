@@ -30,10 +30,11 @@ export default function Invite() {
       intro
         .from(".hero-photo", { scale: 1.14, duration: 1.8, ease: "power2.out" })
         .from(
-          ".hero-copy-inner > *",
+          ".hero-copy-inner > :not(.ink-button)",
           { y: 36, autoAlpha: 0, duration: 0.85, stagger: 0.1 },
           0.25,
-        );
+        )
+        .from(".hero-copy-inner > .ink-button", { autoAlpha: 0, duration: 0.6 }, 0.7);
 
       gsap.to(".hero-photo", {
         yPercent: 8,
